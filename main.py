@@ -71,6 +71,15 @@ def audit(text):
     for name, present in beats.items():
         if not present:
             problems.append(f"missing beat: {name}")
+    # Second pass: the battery is the clock. The line must spend
+    # its last percent in order (reassure, confess, grudge, love)
+    # and the cut-off must be the final character, nothing after.
+    if not text.endswith("—") or text.count("—") != 1:
+        problems.append("one cut-off, at the very end")
+    order = [text.find(word) for word in
+             ("backed up", "evidence", "ringtone", "charger")]
+    if order != sorted(order) or -1 in order:
+        problems.append("last words in order: backup to charger")
     return problems
 
 
